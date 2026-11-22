@@ -589,8 +589,8 @@
   mh.screenTrials = G => Math.min(G.stores.simulator.state.trials, Number(self.__mptScreenTrials ?? 200) || G.stores.simulator.state.trials);
 
   // the simulator builds its engine after the game loads, later on a large save: wait for it before calling it missing
-  mh.waitSimulator = async (ms = 60000) => {
-    for (const end = Date.now() + ms; self.mcs?.global && !self.mcs.global.simulation && Date.now() < end;) await new Promise(r => setTimeout(r, 500));
+  mh.waitSimulator = async (ms = 180000) => {
+    for (const end = Date.now() + ms; !self.mcs?.global?.simulation && Date.now() < end;) await new Promise(r => setTimeout(r, 500));
   };
 
   mh.optimizeFight = async ({ monsterId, entityId, setIndex, style, cape = null, maxSims = 70 }) => {
